@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostPilot AI – AI Social Media Assistant for Small Businesses</title>
+<meta name="description" content="PostPilot AI creates captions, video scripts, hashtags and content calendars for small businesses.">
+<style>
+:root{--p:#7c3aed;--b:#2563eb;--ink:#0f172a;--mut:#64748b;--line:#e8eaf3;--bg:#f6f7fc;--g:linear-gradient(135deg,#7c3aed,#2563eb)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+button,input,select{font:inherit}
+.btn{border:0;cursor:pointer;border-radius:10px;padding:11px 20px;font-weight:600;transition:.15s}
+.pri{background:var(--g);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.28)}.pri:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(124,58,237,.38)}
+.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.sec:hover{border-color:var(--p);color:var(--p)}
+.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal}
+/* landing */
+#landing nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.hero{text-align:center;padding:90px 6vw 70px;background:radial-gradient(60% 50% at 50% 0,#ede9fe,#fff)}
+.pill{display:inline-block;background:#ede9fe;color:var(--p);font-weight:600;font-size:13px;padding:6px 14px;border-radius:99px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.1;max-width:820px;margin:0 auto 20px;letter-spacing:-1.5px}
+.hero p{color:var(--mut);font-size:19px;max-width:600px;margin:0 auto 32px}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sect{padding:70px 6vw;max-width:1200px;margin:auto}
+.sect h2{text-align:center;font-size:clamp(26px,4vw,36px);letter-spacing:-.5px;margin-bottom:10px}
+.sub{text-align:center;color:var(--mut);margin-bottom:40px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 2px 10px rgba(30,30,80,.04)}
+.card .ic{font-size:26px;width:48px;height:48px;border-radius:12px;background:#f1ecff;display:grid;place-items:center;margin-bottom:14px}
+.card h3{margin-bottom:6px;font-size:17px}.card p{color:var(--mut);font-size:15px}
+.cta{margin:0 6vw 60px;border-radius:24px;background:var(--g);color:#fff;text-align:center;padding:60px 20px}
+.cta h2{font-size:32px;margin-bottom:10px}.cta p{opacity:.9;margin-bottom:24px}.cta .btn{background:#fff;color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px}
+/* app */
+#app{display:none;min-height:100vh;background:var(--bg)}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:4px;z-index:20;transition:.25s}
+aside .logo{padding:0 10px 22px}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:var(--mut);font-weight:500;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:#f4f1ff;color:var(--p)}.nav.on{background:#ede9fe;color:var(--p);font-weight:700}
+.side-foot{margin-top:auto;font-size:13px;color:var(--mut);padding:14px;background:var(--bg);border-radius:12px}
+main{margin-left:250px;padding:28px 34px 60px;max-width:1150px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.top h1{font-size:26px;letter-spacing:-.5px}.top p{color:var(--mut);font-size:15px}
+#menu{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:22px}
+.stat b{display:block;font-size:28px;letter-spacing:-1px}.stat span{color:var(--mut);font-size:14px}.stat em{color:#16a34a;font-style:normal;font-size:13px;font-weight:600}
+.welcome{background:var(--g);color:#fff;border-radius:18px;padding:28px;margin-bottom:22px}
+.welcome h2{font-size:24px;margin-bottom:6px}.welcome p{opacity:.92;margin-bottom:16px}.welcome .btn{background:#fff;color:var(--p)}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{outline:2px solid #c4b5fd;border-color:var(--p)}
+.form .btn{width:100%;margin-top:18px}
+.res{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;white-space:pre-wrap;animation:in .3s}
+.res .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.5px}
+.empty{border:2px dashed #d9d5f3;border-radius:16px;padding:50px 20px;text-align:center;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tab{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:600}.tab.on{background:#ede9fe;color:var(--p);border-color:#c4b5fd}
+.chips span{display:inline-block;background:#f1ecff;color:#5b21b6;padding:4px 11px;border-radius:99px;font-size:14px;margin:3px 3px 3px 0}
+.cal{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.day b{color:var(--p)}.day .tag{font-size:12px;font-weight:700;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:2px 8px;align-self:flex-start}.day p{font-size:14px;flex:1}
+.price{text-align:center;position:relative}.price h3{font-size:18px}.price .amt{font-size:42px;font-weight:800;letter-spacing:-2px;margin:10px 0}.price .amt small{font-size:15px;color:var(--mut);font-weight:500;letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:18px 0 22px;text-align:left}.price li{padding:6px 0;font-size:15px}.price li:before{content:"✓";color:var(--p);font-weight:800;margin-right:10px}
+.price .btn{width:100%}.feat{border:2px solid var(--p);box-shadow:0 12px 34px rgba(124,58,237,.18)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:99px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;transition:.3s;z-index:99;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(max-width:860px){aside{transform:translateX(-100%)}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(15,23,42,.4)}main{margin-left:0;padding:20px 16px 60px}#menu{display:block}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <nav>
+    <div class="logo"><i>✈</i>PostPilot AI</div>
+    <div style="display:flex;gap:10px"><button class="btn sec sm" onclick="enter('pricing')">Pricing</button><button class="btn pri sm" onclick="enter('dashboard')">Get Started</button></div>
+  </nav>
+  <section class="hero">
+    <span class="pill">✨ AI marketing for small businesses worldwide</span>
+    <h1>Your social media, <span class="grad">on autopilot.</span></h1>
+    <p>Generate captions, TikTok &amp; Instagram scripts, hashtags and a full week of content in seconds. No marketing team required.</p>
+    <div class="row"><button class="btn pri" onclick="enter('dashboard')">Get Started – it's free</button><button class="btn sec" onclick="enter('captions')">Try the caption generator</button></div>
+  </section>
+  <section class="sect">
+    <h2>Everything you need to grow online</h2><p class="sub">Six tools, one simple dashboard.</p>
+    <div class="grid" id="feat"></div>
+  </section>
+  <div class="cta"><h2>Ready to take off?</h2><p>Join small businesses saving hours every week on social media.</p><button class="btn" onclick="enter('dashboard')">Get Started Free</button></div>
+  <footer>© 2026 PostPilot AI · Prototype demo</footer>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <aside id="side">
+    <div class="logo"><i>✈</i>PostPilot AI</div>
+    <div id="navs"></div>
+    <div class="side-foot"><b>Free plan</b><br>Demo prototype · sample AI output<br><a href="#" onclick="go('pricing');return false" style="color:var(--p);font-weight:600">Upgrade →</a></div>
+  </aside>
+  <main><div class="top"><button id="menu" onclick="$('#side').classList.toggle('open')">☰</button><div><h1 id="ttl"></h1><p id="sbt"></p></div></div><div id="view"></div></main>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={biz:'Sunrise Bakery',topic:'our new sourdough menu',tone:'Friendly',out:[]};
+const PAGES=[
+ ['dashboard','🏠','Dashboard','Welcome back! Here is your overview.'],
+ ['captions','✍️','Caption Generator','Scroll-stopping captions in your brand voice.'],
+ ['scripts','🎬','Video Scripts','Hook-driven TikTok & Instagram Reels scripts.'],
+ ['hashtags','#️⃣','Hashtag Generator','Smart hashtag sets to boost your reach.'],
+ ['ideas','💡','Post Ideas','Never run out of things to post.'],
+ ['calendar','📅','Content Calendar','A full week of content, planned for you.'],
+ ['pricing','💎','Pricing','Simple plans that grow with your business.']];
+$('#feat').innerHTML=PAGES.slice(1,6).map(p=>`<div class="card"><div class="ic">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p></div>`).join('')+`<div class="card"><div class="ic">📋</div><h3>One-click copy</h3><p>Copy any result and paste it straight into Instagram, TikTok, Facebook or X.</p></div>`;
+$('#navs').innerHTML=PAGES.map(p=>`<button class="nav" data-p="${p[0]}" onclick="go('${p[0]}')"><span>${p[1]}</span>${p[2]}</button>`).join('');
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),2200)}
+function copy(txt){const ok=()=>toast('Copied to clipboard ✓');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>fb());else fb();
+ function fb(){const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Press Ctrl/Cmd+C to copy')}a.remove()}}
+const cp=i=>copy(st.out[i]);
+function enter(p){$('#landing').style.display='none';$('#app').style.display='block';go(p)}
+function go(p){$('#side').classList.remove('open');window.scrollTo(0,0);const pg=PAGES.find(x=>x[0]===p);
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.p===p));
+ $('#ttl').textContent=pg[2];$('#sbt').textContent=pg[3];st.out=[];st.page=p;
+ $('#view').innerHTML=(VIEWS[p]||(()=>tool(p)))()}
+
+/* ---------- content engines (sample AI output, runs offline) ---------- */
+const OPEN={Friendly:['Hey friends! 👋','Big news, neighbors! 🎉','Happy to share:'],Professional:['Introducing:','We’re proud to announce:','A quick update:'],Playful:['Psst… 🤫','Plot twist! ✨','Guess what just landed? 👀'],Bold:['Stop scrolling. 🔥','Let’s be honest:','Game changer alert:']};
+const slug=s=>s.replace(/[^a-z0-9 ]/gi,'').split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join('');
+const GEN={
+ captions:(b,t,tn)=>[
+  `${pick(OPEN[tn])} ${b} is all about ${t}, and we can’t wait for you to see it. Tap the link in bio and tell us your favorite! 💜\n\n#${slug(b)} #SmallBusiness`,
+  `Behind every great business is a story. Ours? ${t}. Here’s why we’re doing it, and why it matters to you. 👇\n\nDouble-tap if you’re ready! ❤️`,
+  `${pick(OPEN[tn])} ${t}. Save this post so you don’t miss it, and tag a friend who needs to know! 📌\n\n— Team ${b}`],
+ scripts:(b,t,tn,pf)=>{const len=pf==='TikTok'?'30–45 sec':'20–30 sec';return[
+  `🎬 ${pf.toUpperCase()} SCRIPT · ${len}\n\nHOOK (0–3s)\n“${pick(['Nobody’s talking about this…','I wish I knew this sooner…','Wait for it…'])}” Show a close-up of ${t}.\n\nBODY\n1. Quick intro: “I’m from ${b}, and here’s ${t}.”\n2. Show the process or product in 3 fast cuts.\n3. Share one surprising benefit customers love.\n\nCTA\n“Follow for more, and visit us today!” Add on-screen text: ${b}.\n\n🎵 Audio: trending upbeat sound · 📝 Captions: ON`,
+  `🎬 ${pf.toUpperCase()} STORY SCRIPT · ${len}\n\nHOOK\n“Here’s what ${t} really looks like behind the scenes.”\n\nBODY\n• Scene 1: Start of your day at ${b}\n• Scene 2: The real work (speed-up clip)\n• Scene 3: The final result, with a ${tn.toLowerCase()} reaction\n\nCTA\n“Comment ‘YES’ and we’ll send you the details!”`]},
+ ideas:(b,t)=>[
+  ['Behind the scenes','Show how ${t} comes to life at '+b+'.'],['Customer spotlight','Share a review or photo from a happy customer.'],['Quick tips carousel','5 tips related to '+t+' your audience can use today.'],['Myth vs. fact','Bust 3 common myths about your industry.'],['Meet the team','Introduce the people behind '+b+' with a fun fact each.'],['Before & after','Visual transformation featuring '+t+'.'],['Q&A session','Answer your most-asked questions on Stories.'],['Limited-time offer','Create urgency with a 48-hour special.']].map(i=>i[0]+'|'+i[1].replace('${t}',t))
+};
+const tool=p=>{
+ const sel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+ return `<div class="two"><div class="card form"><label>Business name</label><input id="biz" value="${esc(st.biz)}">
+ <label>${p==='hashtags'?'Topic / niche':'Topic or product'}</label><input id="topic" value="${esc(st.topic)}">
+ ${p==='scripts'?'<label>Platform</label>'+sel('pf',['TikTok','Instagram Reels'],'TikTok'):''}
+ ${p==='ideas'||p==='hashtags'?'':'<label>Tone</label>'+sel('tone',Object.keys(OPEN),st.tone)}
+ <button class="btn pri" onclick="run('${p}')">✨ Generate</button></div>
+ <div id="out"><div class="empty">Your generated content will appear here.<br>Fill in the form and press <b>Generate</b>.</div></div></div>`};
+function head(i,l,extra=''){return `<div class="bar"><span>${l}</span><span>${extra}<button class="btn sec sm" onclick="cp(${i})">📋 Copy</button></span></div>`}
+function run(p){
+ st.biz=$('#biz').value.trim()||'Your Business';st.topic=$('#topic').value.trim()||'our latest offer';
+ const tn=$('#tone')?$('#tone').value:'Friendly';if($('#tone'))st.tone=tn;
+ const b=st.biz,t=st.topic;let h='';st.out=[];
+ if(p==='captions')GEN.captions(b,t,tn).forEach((c,i)=>{st.out.push(c);h+=`<div class="res">${head(i,'Caption '+(i+1))}${esc(c)}</div>`});
+ if(p==='scripts')GEN.scripts(b,t,tn,$('#pf').value).forEach((c,i)=>{st.out.push(c);h+=`<div class="res">${head(i,'Option '+(i+1))}${esc(c)}</div>`});
+ if(p==='ideas')GEN.ideas(b,t).forEach((c,i)=>{const[a,d]=c.split('|');st.out.push(a+': '+d);h+=`<div class="res">${head(i,'Idea '+(i+1))}<b>${esc(a)}</b><br>${esc(d)}</div>`});
+ if(p==='hashtags'){const w=t.split(/\s+/).filter(x=>x.length>2).map(x=>'#'+slug(x));
+  const sets=[['Niche',[...w,'#'+slug(b),'#'+slug(t).slice(0,24),'#localbusiness','#handmade']],['Popular',['#smallbusiness','#supportlocal','#shopsmall','#entrepreneur','#instagood','#viral']],['Reach (TikTok/Reels)',['#fyp','#foryou','#reels','#trending','#explorepage','#contentcreator']]];
+  sets.forEach((s,i)=>{const v=[...new Set(s[1])];st.out.push(v.join(' '));h+=`<div class="res">${head(i,s[0])}<div class="chips">${v.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`});
+  st.out.push(st.out.slice(0,3).join(' '));h+=`<button class="btn pri" onclick="cp(3)">📋 Copy all hashtags</button>`}
+ $('#out').innerHTML=h;toast('Content generated ✨')}
+
+const VIEWS={
+ dashboard:()=>`<div class="welcome"><h2>Welcome back, ${esc(st.biz)} 👋</h2><p>You have 3 posts scheduled this week. Ready to create something great?</p><button class="btn" onclick="go('captions')">Create a caption</button></div>
+ <div class="stats">${[['Posts created','128','+12% this week'],['Hours saved','34h','+5h this week'],['Reach (sample)','18.4K','+8.1%'],['Engagement','6.2%','+0.9%']].map(s=>`<div class="card stat"><span>${s[0]}</span><b>${s[1]}</b><em>${s[2]}</em></div>`).join('')}</div>
+ <h3 style="margin-bottom:12px">Quick actions</h3><div class="grid">${PAGES.slice(1,6).map(p=>`<div class="card" style="cursor:pointer" onclick="go('${p[0]}')"><div class="ic">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p></div>`).join('')}</div>
+ <p style="color:var(--mut);font-size:13px;margin-top:18px">Stats shown are sample data for this prototype.</p>`,
+ calendar:()=>`<div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap"><button class="btn pri" onclick="cal()">🔄 Regenerate week</button><button class="btn sec" onclick="copy(st.out.join('\\n'));">📋 Copy full calendar</button></div><div class="cal" id="cal"></div>`+(setTimeout(cal,0),''),
+ pricing:()=>{const P=[['Free','$0',['10 AI generations / month','Caption & hashtag tools','Basic post ideas','Community support'],'Start free'],['Starter','$19',['200 AI generations / month','All generators','Weekly content calendar','Email support'],'Choose Starter'],['Pro','$49',['Unlimited generations','Priority AI speed','Multi-brand workspaces','Priority support'],'Choose Pro']];
+  return `<div class="grid" style="max-width:980px;margin:auto">${P.map((p,i)=>`<div class="card price ${i==2?'feat':''}">${i==2?'<span class="badge">Most popular</span>':''}<h3>${p[0]}</h3><div class="amt">${p[1]}<small>/mo</small></div><button class="btn ${i==2?'pri':'sec'}" onclick="toast('Prototype only: billing is not connected.')">${p[4]}</button><ul>${p[2].map(f=>`<li>${f}</li>`).join('')}</ul></div>`).join('')}</div><p style="text-align:center;color:var(--mut);font-size:13px;margin-top:20px">Prices are illustrative. No payment processing is included in this prototype.</p>`}
+};
+function cal(){const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],F=['Reel','Carousel','Story','Photo','Reel','TikTok','Live Q&A'],t=st.topic;
+ const I=[`Teaser for ${t}`,'Customer review spotlight','5 quick tips carousel','Behind the scenes at '+st.biz,'Fun poll or myth vs. fact','Short video: how it’s made','Weekend special + recap'];
+ st.out=D.map((d,i)=>`${d} · ${F[i]}: ${I[i]}`);
+ $('#cal').innerHTML=D.map((d,i)=>`<div class="day"><b>${d.slice(0,3)}</b><span class="tag">${F[i]}</span><p>${esc(I[i])}</p><button class="btn sec sm" onclick="copy(st.out[${i}])">📋 Copy</button></div>`).join('')}
+</script>
+</body>
+</html>
